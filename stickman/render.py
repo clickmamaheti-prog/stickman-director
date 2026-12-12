@@ -78,13 +78,14 @@ def stickman(d, cx, cy, s=1.0, pose="stand", t=0.0, p=1.0, color=INK):
         d.ellipse([cx + 14*s, cy - 18*s, cx + 32*s, cy], fill=color)
         d.arc([cx - 34*s, cy + 2*s, cx + 34*s, cy + 44*s], start=15, end=165, fill=color, width=int(9*s))
 
+B = C("scene_bounds", [4.2, 9.4, 14.2])
 def frame(t):
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     # faint grid like whiteboard paper
     for x in range(0, W, 90): d.line([x, 0, x, H], fill=(238, 235, 226), width=2)
     for y in range(0, H, 90): d.line([0, y, W, y], fill=(238, 235, 226), width=2)
-    if t < 4.2:  # scene 1 sleep
+    if t < B[0]:  # scene 1 sleep
         p = prog(t, 0, 1.2)
         text(d, W/2, 240, C("scene1_title", "SEMALAM GUA TIDUR"), 84, INK, prog(t, 0.2, 1.4))
         # moon
@@ -106,8 +107,8 @@ def frame(t):
                 bob = math.sin(t * 3 + i) * 10
                 text(d, 380 + i * 90, 880 - i * 90 + bob, "Z", 70 + i * 26, BLUE, zp)
         text(d, W/2, 1480, C("scene1_caption", "agen AI gua?"), 72, RED, prog(t, 3.0, 3.8))
-    elif t < 9.4:  # scene 2 agent works
-        lt = t - 4.2
+    elif t < B[1]:  # scene 2 agent works
+        lt = t - B[0]
         text(d, W/2, 240, C("scene2_title", "AGEN TETAP KERJA"), 92, INK, prog(lt, 0, 1.0))
         stickman(d, 380, 760, 1.15, "type", t, prog(lt, 0.2, 1.4), color=BLUE)
         # antenna = robot
@@ -129,8 +130,8 @@ def frame(t):
                 d.rounded_rectangle([x-110, y-52, x+110, y+52], radius=18, outline=INK, width=10)
                 text(d, x, y-34, "JOB", 52, INK, 1)
         text(d, W/2, 1620, C("scene2_caption", "klaim job, kirim laporan"), 64, INK, prog(lt, 3.4, 4.4))
-    elif t < 14.2:  # scene 3 checklist clock
-        lt = t - 9.4
+    elif t < B[2]:  # scene 3 checklist clock
+        lt = t - B[1]
         text(d, W/2, 240, C("scene3_title", "PANTAU TIAP 2 MENIT"), 84, INK, prog(lt, 0, 1.0))
         # clock
         circle(d, 300, 720, 170, w=16, p=prog(lt, 0.2, 1.4))
@@ -148,7 +149,7 @@ def frame(t):
         stickman(d, 300, 1180, 0.95, "stand", t, prog(lt, 2.6, 3.8), color=BLUE)
         text(d, W/2, 1620, C("scene3_caption", "nonstop, tanpa diem"), 64, RED, prog(lt, 3.6, 4.4))
     else:  # scene 4 chart
-        lt = t - 14.2
+        lt = t - B[2]
         text(d, W/2, 240, C("scene4_title", "KOMISI NAIK SENDIRI"), 84, INK, prog(lt, 0, 1.0))
         # axes
         line(d, [(180, 1250), (180, 560)], w=14, p=prog(lt, 0.2, 1.2))

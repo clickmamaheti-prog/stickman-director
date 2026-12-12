@@ -9,8 +9,11 @@ credits are spent; rendering is procedural code plus FFmpeg.
    20 second vertical video when unspecified.
 2. Write a narration script of about 45 to 55 words. Spoken numbers must be
    written as words. One idea per sentence, hook in the first sentence.
-3. Synthesize narration with any available TTS in the script language. Verify
-   the audio duration with ffprobe; aim for 14 to 17 seconds.
+3. Synthesize narration PER SCENE, one clip per scene, so text and voice stay
+   in sync. Measure each clip with ffprobe, speed up with atempo if needed,
+   join with 0.25 second gaps, and set scene_bounds in the config to the
+   cumulative clip boundaries. Never stretch one long narration over fixed
+   scene timings; that is what makes text lag behind the voice.
 4. Fill a config JSON based on `examples/agen-kerja.json`. Titles stay under
    22 characters so they fit one line. The amount line carries the payoff number.
 5. Render:
